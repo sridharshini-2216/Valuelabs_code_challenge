@@ -35,3 +35,10 @@ class InventorySerializer(serializers.ModelSerializer):
     class Meta:
         model = Inventory
         fields = ["id", "name", "type", "language", "tags", "metadata"]
+
+
+class InventoryDateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Inventory
+        fields = ['id', 'name', 'created_at', 'type', 'language', 'metadata']
+        read_only_fields = ['id', 'created_at']

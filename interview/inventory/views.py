@@ -1,6 +1,7 @@
 from rest_framework.response import Response
 from rest_framework.request import Request
 from rest_framework.views import APIView
+from django.utils.dateparse import parse_date
 
 from interview.inventory.models import (
     Inventory,
@@ -14,6 +15,7 @@ from interview.inventory.serializers import (
     InventorySerializer,
     InventoryTagSerializer,
     InventoryTypeSerializer,
+    InventoryDateSerializer
 )
 
 
@@ -231,3 +233,19 @@ class InventoryTypeRetrieveUpdateDestroyView(APIView):
 
     def get_queryset(self, **kwargs):
         return self.queryset.get(**kwargs)
+
+
+class InventoryAfterDateView(APIView):
+    def get(self, request: Request) -> Response:
+        date_str = request.query_params.get('date')
+        if not date_str:
+            return Response({"error": "Query parameter 'date' is required (format: YYYY-MM-DD)"}, status=400)
+        try:
+            date = parse_date(date_str)
+            if not date:
+                return Response({"error": "Invalid date format. Use YYYY-MM-DD"}, status=400)
+            queryset = Inventory.objects.filter(created_at__date__gt=date)
+            serializer = InventoryDateSerializer(queryset, many=True)
+            return Response(serializer.data, status=200)
+        except ValueError:
+            return Response({"error": "Invalid date format. Use YYYY-MM-DD"}, status=400)
