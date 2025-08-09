@@ -1,0 +1,70 @@
+{% comment %} <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventory List</title>
+</head>
+<body>
+    <h1>Inventory Items</h1>
+    <ul>
+        {% for item in inventory_items %}
+            <li>
+                {{ item.name }} (ID: {{ item.id }}) - Type: {{ item.type.name }} - Language: {{ item.language.name }}
+                <ul>
+                    {% for tag in item.tags %}
+                        <li>Tag: {{ tag.name }}</li>
+                    {% endfor %}
+                </ul>
+            </li>
+        {% empty %}
+            <li>No items found.</li>
+        {% endfor %}
+    </ul>
+    {% if is_paginated %}
+        <div>
+            {% if has_previous %}
+                <a href="?offset={{ previous_offset }}&limit={{ limit }}">Previous</a>
+            {% endif %}
+            {% if has_next %}
+                <a href="?offset={{ next_offset }}&limit={{ limit }}">Next</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</body>
+</html> {% endcomment %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventory List</title>
+</head>
+<body>
+    <h1>Inventory Items</h1>
+    <ul>
+        {% for item in inventory_items %}
+            <li>
+                {{ item.name }} (ID: {{ item.id }}) - Type: {{ item.type.name }} - Language: {{ item.language.name }}
+                <ul>
+                    {% for tag in item.tags %}
+                        <li>Tag: {{ tag.name }}</li>
+                    {% endfor %}
+                </ul>
+            </li>
+        {% empty %}
+            <li>No items found.</li>
+        {% endfor %}
+    </ul>
+    {% if is_paginated %}
+        <div>
+            {% if page_obj.has_previous %}
+                <a href="?offset={{ previous_offset }}&limit={{ limit }}">Previous</a>
+            {% endif %}
+            {% if page_obj.has_next %}
+                <a href="?offset={{ next_offset }}&limit={{ limit }}">Next</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</body>
+</html>
