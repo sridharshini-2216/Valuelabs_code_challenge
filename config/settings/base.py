@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     "interview.core",
     "interview.inventory",
     "interview.order",
+    "interview.profiles",
 ]
 
 MIDDLEWARE = [
@@ -120,6 +121,13 @@ USE_I18N = True
 
 USE_TZ = True
 
+
+AUTH_USER_MODEL = 'profiles.UserProfile'
+
+# Media files
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/4.1/howto/static-files/
